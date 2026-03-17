@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zakaria TRACHI - Electrical Engineer Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1e5a7a;
+            --secondary-color: #f39c12;
+            --dark-bg: #0f1419;
+            --light-bg: #f8f9fa;
+            --text-dark: #2c3e50;
+            --text-light: #ecf0f1;
+            --accent: #e74c3c;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #f5f7fa;
+        }
+
+        /* Language Switcher */
+        .language-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 2000;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: flex;
+            overflow: hidden;
+        }
+
+        .language-switcher button {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            background: white;
+            color: var(--text-dark);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .language-switcher button:hover {
+            background: var(--light-bg);
+        }
+
+        .language-switcher button.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .language-switcher button:first-child {
+            border-right: 1px solid #e0e0e0;
+        }
+
+        .lang {
+            display: none;
+        }
+
+        .lang.active {
+            display: block;
+        }
+
+        nav {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #1a4a63 100%);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            list-style: none;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 0.5rem;
+        }
+
+        nav a:hover {
+            color: var(--secondary-color);
+            border-bottom-color: var(--secondary-color);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #2c7fa3 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(243, 156, 18, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .hero .title {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #d68910;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(243, 156, 18, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary-color);
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: transparent;
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 4rem 2rem;
+            background: white;
+            margin: 2rem 0;
+            border-radius: 8px;
+        }
+
+        section:nth-child(even) {
+            background: var(--light-bg);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary-color);
+            margin: 0 auto;
+            margin-top: 0.5rem;
+            border-radius: 2px;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            color: #555;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, var(--primary-color), #2c7fa3);
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+
+        .highlight-box h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .highlight-box ul {
+            list-style-position: inside;
+        }
+
+        .highlight-box li {
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .skill-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .skill-card ul {
+            list-style-position: inside;
+            color: #555;
+        }
+
+        .skill-card li {
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline-item {
+            padding-left: 2rem;
+            padding-bottom: 2rem;
+            border-left: 3px solid var(--secondary-color);
+            position: relative;
+        }
+
+        .timeline-item:last-child {
+            border-left: 3px solid transparent;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -12px;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px var(--secondary-color);
+        }
+
+        .timeline-item h3 {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-item .company {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item .date {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .timeline-item p {
+            color: #555;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item h4 {
+            color: var(--primary-color);
+            font-size: 1.05rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .project-header h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-body {
+            padding: 2rem;
+        }
+
+        .project-body p {
+            color: #555;
+            margin-bottom: 1rem;
+        }
+
+        .project-highlights {
+            background: var(--light-bg);
+            padding: 1.5rem;
+            border-radius: 5px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .project-highlights ul {
+            list-style-position: inside;
+            color: #555;
+        }
+
+        .project-highlights li {
+            margin-bottom: 0.5rem;
+        }
+
+        .education-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            border-top: 4px solid var(--primary-color);
+            margin-bottom: 2rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .education-card h3 {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .education-card .institution {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-card .period {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-card .icon {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .contact-card a:hover {
+            color: var(--secondary-color);
+        }
+
+        footer {
+            background: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .language-switcher {
+                top: 10px;
+                right: 10px;
+            }
+
+            .language-switcher button {
+                padding: 0.6rem 1rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        section {
+            animation: slideIn 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <button onclick="switchLanguage('en')" id="btn-en" class="active">🇬🇧 English</button>
+        <button onclick="switchLanguage('fr')" id="btn-fr">🇫🇷 Français</button>
+    </div>
+
+    <!-- ENGLISH VERSION -->
+    <div class="lang active" id="lang-en">
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="hero">
+            <div class="hero-content">
+                <h1>ZAKARIA TRACHI</h1>
+                <div class="title">Electrical & Instrumentation Engineer</div>
+                <p>5+ Years of Hands-On Experience in Electrical Installation, Testing, Commissioning & Industrial Automation</p>
+                <div class="cta-buttons">
+                    <a href="#contact" class="btn btn-primary">Get In Touch</a>
+                    <a href="#about" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+        </div>
+
+        <section id="about" class="container">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Professional Profile</h3>
+                    <p>Electrical & Instrumentation Engineer with <strong>5+ years hands-on experience</strong> in electrical systems installation, testing, compliance, and industrial automation. Proven expertise in LV/MV installation verification, ATEX compliance, substation diagnostics, PLC design, and oil & gas installations.</p>
+                    
+                    <p>Strong technical background in <strong>HAZOP/HAZID/SIL workshops</strong> and electrical system design. Experienced in managing electrical and instrumentation aspects of EPC projects from FEED to commissioning phase in the oil & gas industry.</p>
+                    
+                    <p>Currently working at <strong>EXPRO Gulf Ltd</strong>, developing expertise in electrical system design, process control automation, and safety-critical systems for industrial applications.</p>
+                </div>
+                <div class="highlight-box">
+                    <h4>Key Differentiators</h4>
+                    <ul>
+                        <li>✓ 5+ years hands-on electrical installation & commissioning experience</li>
+                        <li>✓ Oil & gas industry background (SONATRACH, gas plants, ATEX-compliant work)</li>
+                        <li>✓ ATEX compliance expertise (classified/hazardous area installations)</li>
+                        <li>✓ Fluent in Arabic, French, and English</li>
+                        <li>✓ HAZOP/HAZID/SIL participation (valued in safety-critical industries)</li>
+                        <li>✓ PLC & automation expertise (relevant for modern plants)</li>
+                        <li>✓ Proven project management</li>
+                        <li>✓ International standards compliance (ATEX, IEC, oil & gas companies standards)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="container">
+            <h2>Core Competencies</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>🔌 Electrical Installation & Testing</h3>
+                    <ul>
+                        <li>LV/MV Installation verification & commissioning</li>
+                        <li>Electrical equipment compliance testing</li>
+                        <li>ATEX compliance inspections (classified/hazardous areas)</li>
+                        <li>Cable installation and verification</li>
+                        <li>Switchgear and protection device testing</li>
+                        <li>Fire Alarm Control Panel (FACP) installation & commissioning</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <h3>⚡ Power Systems & Analysis</h3>
+                    <ul>
+                        <li>Power quality analysis & harmonic measurements</li>
+                        <li>Transformer diagnostics & testing</li>
+                        <li>Grounding & earthing system design</li>
+                        <li>Lightning protection systems</li>
+                        <li>Circuit breaker testing & certification</li>
+                        <li>Protection devices installation & commissioning</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <h3>🤖 Control & Automation</h3>
+                    <ul>
+                        <li>PLC architecture design</li>
+                        <li>HAZOP & HAZID workshop participation</li>
+                        <li>Instrumentation & I/O list preparation</li>
+                        <li>Cable scheduling & documentation</li>
+                        <li>Process control system design</li>
+                        <li>Building automation systems</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <h3>💻 Software & Tools</h3>
+                    <ul>
+                        <li>ETAP (Electrical power system analysis)</li>
+                        <li>Caneco BT (Power design)</li>
+                        <li>DiaLUX Evo (Lighting design)</li>
+                        <li>QualiSTAR CA 8336 (Power quality analysis)</li>
+                        <li>INSTEK GDS-3504 Oscilloscope (500 MHz)</li>
+                        <li>AutoCAD, Microsoft Office</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <h3>🌍 Languages</h3>
+                    <ul>
+                        <li>Arabic (Native)</li>
+                        <li>French (Fluent - Professional)</li>
+                        <li>English (Fluent - Professional)</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <h3>📜 Certifications</h3>
+                    <ul>
+                        <li>HAZOP Workshop Facilitation</li>
+                        <li>HAZID/SIL Participation</li>
+                        <li>Electrical Safety</li>
+                        <li>ATEX Compliance Inspections</li>
+                        <li>PLC Programming & Automation</li>
+                        <li>Power Quality Analysis</li>
+                        <li>Transformer Testing & Diagnostics</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="container">
+            <h2>Professional Experience</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>Electrical & Instrumentation Engineer</h3>
+                    <div class="company">EXPRO Gulf Ltd, Algiers</div>
+                    <div class="date">November 2023 – Present</div>
+                    <p>• <strong>Electrical System Design:</strong> Sized and specified electrical equipment including transformers, generators, and UPS systems for industrial projects</p>
+                    <p>• <strong>Cables Schedule/Design:</strong> Calculated and selected cables, protection devices, and junction boxes for medium to large-scale installations</p>
+                    <p>• <strong>Documentation:</strong> Prepared detailed cable schedules, instrument indexes, and I/O lists for commissioning teams</p>
+                    <p>• <strong>Automation Design:</strong> Designed PLC architectures for industrial process control systems; coordinated with controls engineers</p>
+                    <p>• <strong>Workshop Leadership:</strong> Participated in HAZOP (Hazard and Operability), HAZID (Hazard Identification) and SIL (Safety Integrity Level) sessions for risk assessment and mitigation</p>
+                    <p>• <strong>Protection Systems:</strong> Conducted comprehensive studies for grounding, lightning protection, and electrical safety systems</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Electrical Engineer - Substation Testing & Diagnostics</h3>
+                    <div class="company">CEI HALFAOUI, Algiers</div>
+                    <div class="date">May 2022 – November 2023 (18 months)</div>
+                    
+                    <h4>HV/MV/LV Substation Testing & Maintenance:</h4>
+                    <p>• Performed diagnostic testing on power transformers (30±5.5 kV, 5.5±0.4 kV secondary)</p>
+                    <p>• Executed 5.5 kV circuit breaker testing and certification</p>
+                    <p>• Conducted motor testing on industrial motors (5.5 kV, 400 V)</p>
+                    <p>• Measured insulation resistance, contact resistance, and transformation ratios</p>
+                    
+                    <h4>Power Quality & System Analysis:</h4>
+                    <p>• Analyzed power quality metrics and harmonic distortion on distribution systems</p>
+                    <p>• Performed comprehensive electrical audits on oil & gas installations</p>
+                    <p>• Used QualiSTAR CA 8336 power quality analyzer for measurements and reporting</p>
+                    
+                    <h4>Oil & Gas / Ex-Compliance:</h4>
+                    <p>• Conducted Ex-compliance inspections for electrical equipment in classified/hazardous areas</p>
+                    <p>• Ensured equipment compliance with ATEX and IEC standards</p>
+                    <p>• Supported 18 MW gas plant grounding system with 1600+ measuring points</p>
+                    
+                    <h4>Design & Implementation:</h4>
+                    <p>• Designed lightning protection and earthing systems for multiple industrial projects</p>
+                    <p>• Coordinated system implementation with field teams</p>
+                    <p>• Verified design compliance with international standards</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Account Manager / Electrical Installation & Commissioning</h3>
+                    <div class="company">IBITEK Group, Algiers</div>
+                    <div class="date">September 2020 – May 2022 (19 months)</div>
+                    
+                    <h4>Project Management & Proposals:</h4>
+                    <p>• Prepared 30+ technical and financial project proposals for corporate clients</p>
+                    <p>• Built and managed client database</p>
+                    <p>• Supervised pre-commissioning and commissioning phases of electrical installations</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Electrical Design Engineer</h3>
+                    <div class="company">El Kindi Engineering, Algiers</div>
+                    <div class="date">January 2020 – July 2020 (7 months Long Internship)</div>
+                    
+                    <p><strong>Project:</strong> Electrical Installation Design for Biaxial Film Packaging Plant (5 MVA, Setif)</p>
+                    <p>• Designed main electrical distribution boards and switchgear using ETAP software</p>
+                    <p>• Specified grounding and lightning protection systems per international standards</p>
+                    <p>• Designed comprehensive lighting system layout using DiaLUX Evo software</p>
+                    <p>• Prepared detailed design documentation and bill of materials</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="container">
+            <h2>Technical Projects (Hands-On)</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>EPC Projects in Oil & Gas Industry</h3>
+                        <p>EXPRO Gulf Ltd</p>
+                    </div>
+                    <div class="project-body">
+                        <p>Managing electrical and instrumentation part from FEED to commissioning phase on multiple projects.</p>
+                        <div class="project-highlights">
+                            <ul>
+                                <li>✓ 5+ EPC projects managed</li>
+                                <li>✓ FEED to commissioning phase</li>
+                                <li>✓ E&I coordination</li>
+                                <li>✓ Oil & gas industry focus</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Electrical Installation Supervision</h3>
+                        <p>CEI HALFAOUI - Multiple Industrial Projects</p>
+                    </div>
+                    <div class="project-body">
+                        <p>Supervised and verified LV/MV installations on 10+ projects.</p>
+                        <div class="project-highlights">
+                            <ul>
+                                <li>✓ 10+ industrial projects supervised</li>
+                                <li>✓ Equipment commissioning & testing</li>
+                                <li>✓ ATEX compliance on hazardous installations</li>
+                                <li>✓ Technical team management</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>18 MW Gas Plant Grounding System</h3>
+                        <p>CEI HALFAOUI</p>
+                    </div>
+                    <div class="project-body">
+                        <p>Designed and tested comprehensive grounding network with 1600+ measuring points.</p>
+                        <div class="project-highlights">
+                            <ul>
+                                <li>✓ 1600+ measuring points</li>
+                                <li>✓ IEC 61936 standards compliance</li>
+                                <li>✓ Ground resistance < 1Ω</li>
+                                <li>✓ Enhanced system reliability</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Biaxial Film Packaging Plant</h3>
+                        <p>El Kindi - 5 MVA Electrical Design</p>
+                    </div>
+                    <div class="project-body">
+                        <p>Specified main distribution boards and switchgear; designed lightning/grounding protection systems.</p>
+                        <div class="project-highlights">
+                            <ul>
+                                <li>✓ Main distribution design</li>
+                                <li>✓ Lightning/grounding protection</li>
+                                <li>✓ On schedule and budget</li>
+                                <li>✓ Successfully commissioned</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>ATEX Compliance & Installation Verification</h3>
+                        <p>CEI HALFAOUI</p>
+                    </div>
+                    <div class="project-body">
+                        <p>Conducted ATEX compliance inspections on classified area equipment.</p>
+                        <div class="project-highlights">
+                            <ul>
+                                <li>✓ Classified equipment inspections</li>
+                                <li>✓ Hazardous environment installations</li>
+                                <li>✓ IEC/ATEX standards adherence</li>
+                                <li>✓ Compliance documentation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="container">
+            <h2>Education</h2>
+            <div class="education-card">
+                <h3>Master of Science in Electrical Engineering (+ Engineer Diploma)</h3>
+                <div class="institution">École Nationale Polytechnique (ENP), Algiers</div>
+                <div class="period">2015 – 2020</div>
+                <p><strong>Specializations:</strong> High-Voltage Engineering, Electrical Machines, Power Electronics, Power Grids & Distribution Systems, Renewable Energy Systems, Power Control & Protection</p>
+                <p><strong>Performance:</strong> GPA 3.7/4.0 | Ranking: Top 30% of class</p>
+            </div>
+
+            <div class="education-card">
+                <h3>Baccalauréat in Mathematics</h3>
+                <div class="institution">El Amel Secondary School, Ain Defla</div>
+                <div class="period">2012 – 2015</div>
+            </div>
+        </section>
+
+        <section id="contact" class="container">
+            <h2>Get In Touch</h2>
+            <div class="contact-info">
+                <div class="contact-card">
+                    <div class="icon">📧</div>
+                    <h3>Email</h3>
+                    <a href="mailto:z.trachi@gmail.com">z.trachi@gmail.com</a>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem;">Primary contact</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="icon">📱</div>
+                    <h3>WhatsApp & Phone</h3>
+                    <a href="tel:+213667025996">+213 667 025 996</a>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem;">Available 24/7</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="icon">💼</div>
+                    <h3>LinkedIn</h3>
+                    <a href="https://linkedin.com/in/zakaria-trachi" target="_blank">linkedin.com/in/zakaria-trachi</a>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem;">Connect with me</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="icon">📍</div>
+                    <h3>Location</h3>
+                    <p>Algiers, Algeria</p>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem;"><strong>Available for immediate relocation</strong></p>
+                </div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, var(--primary-color), #2c7fa3); color: white; padding: 2rem; border-radius: 8px; text-align: center; margin-top: 2rem;">
+                <h3 style="margin-bottom: 1rem;">Ready for New Opportunities</h3>
+                <p>Immediately available for relocation. With expertise in electrical installation, ATEX compliance, and industrial automation, ready to contribute to safety-critical industrial projects worldwide.</p>
+                <p style="margin-top: 1rem; font-weight: 600;">Can join within 4 weeks • Visa sponsorship accepted</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Zakaria TRACHI | Electrical & Instrumentation Engineer</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Ready for Immediate Full-Time Deployment</p>
+        </footer>
+    </div>
+
+    <!-- FRENCH VERSION -->
+    <div class="lang" id="lang-fr">
+        <nav>
+            <ul>
+                <li><a href="#about">À Propos</a></li>
+                <li><a href="#skills">Compétences</a></li>
+                <li><a href="#experience">Expérience</a></li>
+                <li><a href="#projects">Projets</a></li>
+                <li><a href="#education">Formation</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="hero">
+            <div class="hero-content">
+                <h1>ZAKARIA TRACHI</h1>
+                <div class="title">Ingénieur Électrique & Instrumentation</div>
+                <p>Plus de 5 ans d'expérience pratique en installation électrique, tests, mise en service et automatisation industrielle</p>
+                <div class="cta-buttons">
+                    <a href="#contact" class="btn btn-primary">Me Contacter</a>
+                    <a href="#about" class="btn btn-secondary">En Savoir Plus</a>
+                </div>
+            </div>
+        </div>
+
+        <section id="about" class="container">
+            <h2>À Propos de Moi</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Profil Professionnel</h3>
+                    <p>Ingénieur Électrique et Instrumentation avec <strong>plus de 5 ans d'expérience pratique</strong> dans l'installation de systèmes électriques, les tests, la conformité et l'automatisation industrielle. Expertise prouvée en vérification d'installations BT/MT, conformité ATEX, diagnostics de sous-stations, conception d'automates et installations pétrolières et gazières.</p>
+                    
+                    <p>Solide formation technique en <strong>ateliers HAZOP/HAZID/SIL</strong> et conception de systèmes électriques. Expérience dans la gestion des aspects électriques et instrumentation de projets EPC depuis la phase FEED jusqu'à la mise en service dans l'industrie pétrolière et gazière.</p>
+                    
+                    <p>Actuellement chez <strong>EXPRO Gulf Ltd</strong>, développant l'expertise en conception de systèmes électriques, automatisation de contrôle de processus et systèmes critiques de sécurité pour applications industrielles.</p>
+                </div>
+                <div class="highlight-box">
+                    <h4>Différenciateurs Clés</h4>
+                    <ul>
+                        <li>✓ 5+ ans d'expérience installation & mise en service électrique</li>
+                        <li>✓ Secteur pétrolier & gazier (SONATRACH, usines à gaz, travaux conformes ATEX)</li>
+                        <li>✓ Expertise conformité ATEX (installations zones classées/dangereuses)</li>
+                        <li>✓ Trilingue : Arabe, Français, Anglais</li>
+                        <li>✓ Participation HAZOP/HAZID/SIL (valorisée industries critiques sécurité)</li>
+                        <li>✓ Expertise API & automatisation (pertinente pour usines modernes)</li>
+                        <li>✓ Gestion de projets prouvée</li>
+                        <li>✓ Conformité normes internationales (ATEX, IEC, normes compagnies pétrolières)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="container">
+            <h2>Compétences Clés</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>🔌 Installation & Tests Électriques</h3>
+                    <ul>
+                        <li>Vérification d'installations BT/MT & mise en service</li>
+                        <li>Tests de conformité équipements électriques</li>
+                        <li>Inspections conformité ATEX (zones classées/dangereuses)</li>
+                        <li>Installation et vérification de câblage</li>
+                        <li>Tests d'appareillages et dispositifs de protection</li>
+                        <li>Installation & mise en service SSI (Systèmes d'Alarme Incendie)</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <h3>⚡ Systèmes Électriques & Analyse</h3>
+                    <ul>
+                        <li>Analyse qualité d'énergie & mesures harmoniques</li>
+                        <li>Diagnostics & tests de transformateurs</li>
+                        <li>Conception systèmes de mise à la terre</li>
+                        <li>Systèmes de protection foudre</li>
+                        <li>Tests & certification de disjoncteurs</li>
+                        <li>Installation & mise en service dispositifs de protection</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <h3>🤖 Contrôle & Automatisation</h3>
+                    <ul>
+                        <li>Conception d'architectures API</li>
+                        <li>Participation ateliers HAZOP & HAZID</li>
+                        <li>Préparation instrumentation & listes E/S</li>
+                        <li>Planification de câblage & documentation</li>
+                        <li>Conception systèmes de contrôle de processus</li>
+                        <li>Systèmes d'automatisation de bâtiments</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <h3>💻 Logiciels & Outils</h3>
+                    <ul>
+                        <li>ETAP (Analyse systèmes électriques)</li>
+                        <li>Caneco BT (Conception électrique)</li>
+                        <li>DiaLUX Evo (Conception d'éclairage)</li>
+                        <li>QualiSTAR CA 8336 (Analyse qualité d'énergie)</li>
+                        <li>Oscilloscope INSTEK GDS-3504 (500 MHz)</li>
+                        <li>AutoCAD, Microsoft Office</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <h3>🌍 Langues</h3>
+                    <ul>
+                        <li>Arabe (Langue maternelle)</li>
+                        <li>Français (Courant - Professionnel)</li>
+                        <li>Anglais (Courant - Professionnel)</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <h3>📜 Certifications</h3>
+                    <ul>
+                        <li>Animation d'ateliers HAZOP</li>
+                        <li>Participation HAZID/SIL</li>
+                        <li>Sécurité électrique</li>
+                        <li>Inspections conformité ATEX</li>
+                        <li>Programmation & Automatisation API</li>
+                        <li>Analyse qualité d'énergie</li>
+                        <li>Tests & diagnostics transformateurs</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="container">
+            <h2>Expérience Professionnelle</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>Ingénieur Électrique & Instrumentation</h3>
+                    <div class="company">EXPRO Gulf Ltd, Alger</div>
+                    <div class="date">Novembre 2023 – Présent</div>
+                    <p>• <strong>Conception de systèmes électriques :</strong> Dimensionnement et spécification d'équipements électriques incluant transformateurs, générateurs et systèmes UPS pour projets industriels</p>
+                    <p>• <strong>Planification/Conception de câblage :</strong> Calcul et sélection de câbles, dispositifs de protection et boîtes de jonction pour installations moyennes à grande échelle</p>
+                    <p>• <strong>Documentation :</strong> Préparation de planifications de câblage détaillées, index d'instruments et listes E/S pour équipes de mise en service</p>
+                    <p>• <strong>Conception d'automatisation :</strong> Conception d'architectures API pour systèmes de contrôle de processus industriels; coordination avec ingénieurs de contrôle</p>
+                    <p>• <strong>Direction d'ateliers :</strong> Participation aux sessions HAZOP (Analyse dangers et exploitabilité), HAZID (Identification des dangers) et SIL (Niveau d'intégrité de sécurité) pour évaluation et atténuation des risques</p>
+                    <p>• <strong>Systèmes de protection :</strong> Études complètes pour mise à la terre, protection foudre et systèmes de sécurité électrique</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Ingénieur Électrique - Tests & Diagnostics Sous-stations</h3>
+                    <div class="company">CEI HALFAOUI, Alger</div>
+                    <div class="date">Mai 2022 – Novembre 2023 (18 mois)</div>
+                    
+                    <h4>Tests & Maintenance Sous-stations HV/MV/LV :</h4>
+                    <p>• Tests diagnostiques transformateurs de puissance (30±5,5 kV, 5,5±0,4 kV secondaire)</p>
+                    <p>• Tests et certification disjoncteurs 5,5 kV</p>
+                    <p>• Tests moteurs industriels (5,5 kV, 400 V)</p>
+                    <p>• Mesure résistance d'isolement, résistance de contact et rapports de transformation</p>
+                    
+                    <h4>Qualité d'Énergie & Analyse Système :</h4>
+                    <p>• Analyse métriques qualité d'énergie et distorsion harmonique sur réseaux de distribution</p>
+                    <p>• Audits électriques complets installations pétrolières et gazières</p>
+                    <p>• Utilisation analyseur qualité d'énergie QualiSTAR CA 8336 pour mesures et rapports</p>
+                    
+                    <h4>Pétrole & Gaz / Conformité Ex :</h4>
+                    <p>• Inspections conformité Ex équipements électriques zones classées/dangereuses</p>
+                    <p>• Conformité équipements aux normes ATEX et IEC</p>
+                    <p>• Support système mise à la terre usine à gaz 18 MW avec 1600+ points de mesure</p>
+                    
+                    <h4>Conception & Mise en Œuvre :</h4>
+                    <p>• Conception systèmes protection foudre et mise à la terre projets industriels multiples</p>
+                    <p>• Coordination mise en œuvre système avec équipes terrain</p>
+                    <p>• Vérification conformité conception aux normes internationales</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Chargé d'Affaires / Installation & Mise en Service Électrique</h3>
+                    <div class="company">Groupe IBITEK, Alger</div>
+                    <div class="date">Septembre 2020 – Mai 2022 (19 mois)</div>
+                    
+                    <h4>Gestion de Projets & Propositions :</h4>
+                    <p>• Préparation 30+ propositions techniques et financières pour clients entreprises</p>
+                    <p>• Construction et gestion base de données clients</p>
+                    <p>• Supervision phases pré-commissioning et mise en service installations électriques</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Ingénieur d'Études Électriques</h3>
+                    <div class="company">El Kindi Engineering, Alger</div>
+                    <div class="date">Janvier 2020 – Juillet 2020 (7 mois Stage Long)</div>
+                    
+                    <p><strong>Projet :</strong> Conception Installation Électrique Usine Emballage Film Biaxial (5 MVA, Setif)</p>
+                    <p>• Conception tableaux de distribution électrique principaux et appareillages avec logiciel ETAP</p>
+                    <p>• Spécification systèmes mise à la terre et protection foudre selon normes internationales</p>
+                    <p>• Conception système d'éclairage complet avec logiciel DiaLUX Evo</p>
+                    <p>• Préparation documentation détaillée et nomenclature</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="container">
+            <h2>Projets Techniques (Pratiques)</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Projets EPC Industrie Pétrolière & Gazière</h3>
+                        <p>EXPRO Gulf Ltd</p>
+                    </div>
+                    <div class="project-body">
+                        <p>Gestion partie électrique et instrumentation de la phase FEED à la mise en service sur plusieurs projets.</p>
+                        <div class="project-highlights">
+                            <ul>
+                                <li>✓ 5+ projets EPC gérés</li>
+                                <li>✓ Phase FEED à mise en service</li>
+                                <li>✓ Coordination E&I</li>
+                                <li>✓ Focus industrie pétrolière et gazière</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Supervision Installations Électriques</h3>
+                        <p>CEI HALFAOUI - Projets Industriels Multiples</p>
+                    </div>
+                    <div class="project-body">
+                        <p>Supervision et vérification installations BT/MT sur 10+ projets.</p>
+                        <div class="project-highlights">
+                            <ul>
+                                <li>✓ 10+ projets industriels supervisés</li>
+                                <li>✓ Mise en service & tests équipements</li>
+                                <li>✓ Conformité ATEX installations dangereuses</li>
+                                <li>✓ Gestion équipes techniques</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Système Mise à la Terre Usine Gaz 18 MW</h3>
+                        <p>CEI HALFAOUI</p>
+                    </div>
+                    <div class="project-body">
+                        <p>Conception et tests réseau mise à la terre complet avec 1600+ points de mesure.</p>
+                        <div class="project-highlights">
+                            <ul>
+                                <li>✓ 1600+ points de mesure</li>
+                                <li>✓ Conformité normes IEC 61936</li>
+                                <li>✓ Résistance terre < 1Ω</li>
+                                <li>✓ Fiabilité système améliorée</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Usine Emballage Film Biaxial</h3>
+                        <p>El Kindi - Conception Électrique 5 MVA</p>
+                    </div>
+                    <div class="project-body">
+                        <p>Spécification tableaux distribution principaux et appareillages; conception systèmes protection foudre/mise à la terre.</p>
+                        <div class="project-highlights">
+                            <ul>
+                                <li>✓ Conception distribution principale</li>
+                                <li>✓ Protection foudre/mise à la terre</li>
+                                <li>✓ Respect délais et budget</li>
+                                <li>✓ Mise en service réussie</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Conformité ATEX & Vérification Installation</h3>
+                        <p>CEI HALFAOUI</p>
+                    </div>
+                    <div class="project-body">
+                        <p>Inspections conformité ATEX équipements zones classées.</p>
+                        <div class="project-highlights">
+                            <ul>
+                                <li>✓ Inspections équipements classés</li>
+                                <li>✓ Installations environnements dangereux</li>
+                                <li>✓ Adhésion normes IEC/ATEX</li>
+                                <li>✓ Documentation conformité</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="container">
+            <h2>Formation</h2>
+            <div class="education-card">
+                <h3>Master en Génie Électrique (+ Diplôme d'Ingénieur)</h3>
+                <div class="institution">École Nationale Polytechnique (ENP), Alger</div>
+                <div class="period">2015 – 2020</div>
+                <p><strong>Spécialisations :</strong> Ingénierie Haute Tension, Machines Électriques, Électronique de Puissance, Réseaux Électriques & Systèmes de Distribution, Systèmes d'Énergies Renouvelables, Contrôle & Protection de Puissance</p>
+                <p><strong>Performance :</strong> Moyenne 3.7/4.0 | Classement : Top 30% de la promotion</p>
+            </div>
+
+            <div class="education-card">
+                <h3>Baccalauréat Mathématiques</h3>
+                <div class="institution">Lycée El Amel, Ain Defla</div>
+                <div class="period">2012 – 2015</div>
+            </div>
+        </section>
+
+        <section id="contact" class="container">
+            <h2>Me Contacter</h2>
+            <div class="contact-info">
+                <div class="contact-card">
+                    <div class="icon">📧</div>
+                    <h3>Email</h3>
+                    <a href="mailto:z.trachi@gmail.com">z.trachi@gmail.com</a>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem;">Contact principal</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="icon">📱</div>
+                    <h3>WhatsApp & Téléphone</h3>
+                    <a href="tel:+213667025996">+213 667 025 996</a>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem;">Disponible 24h/24</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="icon">💼</div>
+                    <h3>LinkedIn</h3>
+                    <a href="https://linkedin.com/in/zakaria-trachi" target="_blank">linkedin.com/in/zakaria-trachi</a>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem;">Connectez-vous</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="icon">📍</div>
+                    <h3>Localisation</h3>
+                    <p>Alger, Algérie</p>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem;"><strong>Disponible immédiatement pour relocalisation</strong></p>
+                </div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, var(--primary-color), #2c7fa3); color: white; padding: 2rem; border-radius: 8px; text-align: center; margin-top: 2rem;">
+                <h3 style="margin-bottom: 1rem;">Prêt pour de Nouvelles Opportunités</h3>
+                <p>Immédiatement disponible pour relocalisation. Avec expertise en installation électrique, conformité ATEX et automatisation industrielle, prêt à contribuer aux projets industriels critiques de sécurité dans le monde entier.</p>
+                <p style="margin-top: 1rem; font-weight: 600;">Disponible sous 4 semaines • Sponsoring visa accepté</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Zakaria TRACHI | Ingénieur Électrique & Instrumentation</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Prêt pour Déploiement Immédiat à Temps Plein</p>
+        </footer>
+    </div>
+
+    <script>
+        function switchLanguage(lang) {
+            document.querySelectorAll('.lang').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.getElementById('lang-' + lang).classList.add('active');
+            document.querySelectorAll('.language-switcher button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById('btn-' + lang).classList.add('active');
+            document.documentElement.lang = lang;
+        }
+    </script>
+</body>
+</html>
